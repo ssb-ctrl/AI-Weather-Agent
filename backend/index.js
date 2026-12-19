@@ -14,8 +14,6 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
 
-const chattingHistory = [];
-
 async function askGemini(contents) {
   const response = await ai.models.generateContent({
     model: "gemini-3.5-flash-lite",
@@ -102,6 +100,8 @@ Return ONLY valid JSON.
 `;
 
   try {
+    const chattingHistory = [];
+
     chattingHistory.push({
       role: "user",
       parts: [{ text: prompt }],
